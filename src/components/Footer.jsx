@@ -64,6 +64,11 @@ const Footer = () => {
       name: 'Sitemap', 
       path: '/sitemap', 
       external: false 
+    },
+    { 
+      name: 'Admin', 
+      path: '/admin/login', 
+      external: false 
     }
   ];
 

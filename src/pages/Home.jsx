@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
-import Hero from '../components/Hero';
+import ParallaxHero from '../components/ParallaxHero';
 import FeaturedTours from '../components/FeaturedTours';
-import Testimonials from '../components/Testimonials';
+import EnhancedTestimonials from '../components/EnhancedTestimonials';
 import Gallery from '../components/Gallery';
 import BlogList from '../components/BlogList';
 import ContactForm from '../components/ContactForm';
@@ -23,9 +23,9 @@ const Home = () => {
 
   return (
     <div>
-      <Hero />
+      <ParallaxHero />
       <FeaturedTours onBookTour={handleBookTour} />
-      <Testimonials />
+      <EnhancedTestimonials />
       <Gallery />
       <BlogList />
       <ContactForm />

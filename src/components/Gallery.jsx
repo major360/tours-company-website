@@ -1,11 +1,14 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { X, ChevronLeft, ChevronRight } from 'lucide-react';
+import { LoadingSpinner } from './LoadingComponents';
 
 const Gallery = () => {
   const [selectedImage, setSelectedImage] = useState(null);
   const [currentIndex, setCurrentIndex] = useState(0);
+  const [isLoading, setIsLoading] = useState(true);
+  const [visibleImages, setVisibleImages] = useState([]);
 
-  const images = [
+  const images = useMemo(() => [
     {
       id: 1,
       src: "https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
@@ -42,7 +45,7 @@ const Gallery = () => {
       alt: "Hot air balloon safari",
       category: "Adventures"
     }
-  ];
+  ], []);
 
   const openLightbox = (image, index) => {
     setSelectedImage(image);
@@ -65,6 +68,24 @@ const Gallery = () => {
     setSelectedImage(images[newIndex]);
   };
 
+  // Staggered animation effect
+  useEffect(() => {
+    setIsLoading(true);
+    setVisibleImages([]);
+    
+    // Simulate loading time
+    setTimeout(() => {
+      setIsLoading(false);
+    }, 800);
+
+    // Stagger the image appearance
+    images.forEach((_, index) => {
+      setTimeout(() => {
+        setVisibleImages(prev => [...prev, index]);
+      }, index * 150 + 1000);
+    });
+  }, [images]);
+
   return (
     <section id="gallery" className="py-16 bg-slate-900/30">
       <div className="container-custom">
@@ -80,28 +101,38 @@ const Gallery = () => {
         </div>
 
         {/* Gallery Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {images.map((image, index) => (
-            <div
-              key={image.id}
-              className="relative group overflow-hidden rounded-lg cursor-pointer"
-              onClick={() => openLightbox(image, index)}
-            >
-              <img
-                src={image.src}
-                alt={image.alt}
-                className="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-500"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                <div className="absolute bottom-4 left-4">
-                  <span className="px-3 py-1 bg-gold text-navy text-sm font-semibold rounded-full">
-                    {image.category}
-                  </span>
+        {isLoading ? (
+          <div className="flex justify-center items-center py-20">
+            <LoadingSpinner size="large" />
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {images.map((image, index) => (
+              <div
+                key={image.id}
+                className={`relative group overflow-hidden rounded-lg cursor-pointer transform transition-all duration-500 ${
+                  visibleImages.includes(index)
+                    ? 'opacity-100 translate-y-0 scale-100'
+                    : 'opacity-0 translate-y-8 scale-95'
+                }`}
+                onClick={() => openLightbox(image, index)}
+              >
+                <img
+                  src={image.src}
+                  alt={image.alt}
+                  className="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-500"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                  <div className="absolute bottom-4 left-4">
+                    <span className="px-3 py-1 bg-gold text-navy text-sm font-semibold rounded-full">
+                      {image.category}
+                    </span>
+                  </div>
                 </div>
               </div>
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
+        )}
 
         {/* Lightbox Modal */}
         {selectedImage && (

@@ -1,9 +1,14 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { X, ChevronLeft, ChevronRight, MapPin, Calendar, Camera } from 'lucide-react';
+import { LoadingSpinner } from '../components/LoadingComponents';
 
 const Gallery = () => {
   const [selectedImage, setSelectedImage] = useState(null);
   const [selectedCategory, setSelectedCategory] = useState('All');
+  const [isLoading, setIsLoading] = useState(true);
+  const [visibleImages, setVisibleImages] = useState([]);
+
+
 
   const categories = ['All', 'Wildlife', 'Landscapes', 'Kilimanjaro', 'Cultural', 'Zanzibar', 'Adventure'];
 
@@ -134,6 +139,24 @@ const Gallery = () => {
     ? images 
     : images.filter(img => img.category === selectedCategory);
 
+  // Simulate loading and stagger image appearance
+  useEffect(() => {
+    setIsLoading(true);
+    setVisibleImages([]);
+    
+    const timer = setTimeout(() => {
+      setIsLoading(false);
+      // Stagger the appearance of images
+      filteredImages.forEach((_, index) => {
+        setTimeout(() => {
+          setVisibleImages(prev => [...prev, index]);
+        }, index * 100);
+      });
+    }, 500);
+
+    return () => clearTimeout(timer);
+  }, [selectedCategory, filteredImages]);
+
   const openLightbox = (image) => {
     setSelectedImage(image);
   };
@@ -202,12 +225,25 @@ const Gallery = () => {
       {/* Gallery Grid */}
       <section className="py-16">
         <div className="container-custom">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-            {filteredImages.map((image) => (
+          {isLoading ? (
+            <div className="flex items-center justify-center py-20">
+              <div className="text-center">
+                <LoadingSpinner size="large" color="gold" />
+                <p className="text-ivory/70 mt-4">Loading amazing photos...</p>
+              </div>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            {filteredImages.map((image, index) => (
               <div
                 key={image.id}
-                className="group relative overflow-hidden rounded-2xl bg-slate-800/50 cursor-pointer"
+                className={`group relative overflow-hidden rounded-2xl bg-slate-800/50 cursor-pointer transform transition-all duration-500 hover:scale-105 hover:-translate-y-2 hover:shadow-2xl hover:shadow-gold/20 ${
+                  visibleImages.includes(index) 
+                    ? 'opacity-100 translate-y-0' 
+                    : 'opacity-0 translate-y-8'
+                }`}
                 onClick={() => openLightbox(image)}
+                style={{ transitionDelay: `${index * 50}ms` }}
               >
                 <img
                   src={image.src}
@@ -247,7 +283,8 @@ const Gallery = () => {
                 </div>
               </div>
             ))}
-          </div>
+            </div>
+          )}
         </div>
       </section>
 

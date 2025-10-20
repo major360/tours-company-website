@@ -4,6 +4,9 @@ import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import WhatsAppButton from './components/WhatsAppButton';
 import ScrollToTopButton from './components/ScrollToTopButton';
+import ScrollToTop from './components/ScrollToTop';
+import PageTransition from './components/PageTransition';
+import { NotificationProvider } from './components/NotificationSystem';
 
 // Pages
 import Home from './pages/Home';
@@ -45,43 +48,48 @@ const AppContent = () => {
     <div className="min-h-screen bg-navy overflow-x-hidden">
       <Navbar />
       <main>
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/tours" element={<Tours />} />
-          <Route path="/gallery" element={<Gallery />} />
-          <Route path="/blog" element={<Blog />} />
-          <Route path="/blog/:id" element={<BlogPost />} />
-          <Route path="/contact" element={<Contact />} />
-        </Routes>
+        <PageTransition>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/tours" element={<Tours />} />
+            <Route path="/gallery" element={<Gallery />} />
+            <Route path="/blog" element={<Blog />} />
+            <Route path="/blog/:id" element={<BlogPost />} />
+            <Route path="/contact" element={<Contact />} />
+          </Routes>
+        </PageTransition>
       </main>
       <Footer />
       <WhatsAppButton page={getPageContext()} />
       <ScrollToTopButton />
+      <ScrollToTop />
     </div>
   );
 };
 
 function App() {
   return (
-    <Router>
-      <Routes>
-        {/* Admin Routes */}
-        <Route path="/admin/login" element={<AdminLogin />} />
-        <Route path="/admin/*" element={<AdminLayout />}>
-          <Route path="dashboard" element={<AdminDashboard />} />
-          <Route path="tours" element={<AdminTours />} />
-          <Route path="blog" element={<AdminBlog />} />
-          <Route path="bookings" element={<AdminBookings />} />
-          <Route path="gallery" element={<AdminGallery />} />
-          <Route path="messages" element={<AdminMessages />} />
-          <Route path="settings" element={<AdminSettings />} />
-        </Route>
-        
-        {/* Public Routes */}
-        <Route path="/*" element={<AppContent />} />
-      </Routes>
-    </Router>
+    <NotificationProvider>
+      <Router>
+        <Routes>
+          {/* Admin Routes */}
+          <Route path="/admin/login" element={<AdminLogin />} />
+          <Route path="/admin/*" element={<AdminLayout />}>
+            <Route path="dashboard" element={<AdminDashboard />} />
+            <Route path="tours" element={<AdminTours />} />
+            <Route path="blog" element={<AdminBlog />} />
+            <Route path="bookings" element={<AdminBookings />} />
+            <Route path="gallery" element={<AdminGallery />} />
+            <Route path="messages" element={<AdminMessages />} />
+            <Route path="settings" element={<AdminSettings />} />
+          </Route>
+          
+          {/* Public Routes */}
+          <Route path="/*" element={<AppContent />} />
+        </Routes>
+      </Router>
+    </NotificationProvider>
   );
 }
 

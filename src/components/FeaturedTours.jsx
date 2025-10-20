@@ -1,9 +1,11 @@
-import React from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import TourCard from './TourCard';
 
 const FeaturedTours = ({ onBookTour }) => {
-  const tours = [
+  const [visibleTours, setVisibleTours] = useState([]);
+  
+  const tours = useMemo(() => [
     {
       id: 1,
       title: "Serengeti National Park Safari",
@@ -37,7 +39,16 @@ const FeaturedTours = ({ onBookTour }) => {
       category: "Beach",
       image: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
     }
-  ];
+  ], []);
+
+  // Staggered animation effect
+  useEffect(() => {
+    tours.forEach((_, index) => {
+      setTimeout(() => {
+        setVisibleTours(prev => [...prev, index]);
+      }, index * 200 + 500);
+    });
+  }, [tours]);
 
   return (
     <section id="tours" className="py-16 bg-slate-900/50">
@@ -55,8 +66,17 @@ const FeaturedTours = ({ onBookTour }) => {
 
         {/* Tours Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {tours.map((tour) => (
-            <TourCard key={tour.id} tour={tour} onBookTour={onBookTour} />
+          {tours.map((tour, index) => (
+            <div
+              key={tour.id}
+              className={`transform transition-all duration-700 ${
+                visibleTours.includes(index)
+                  ? 'opacity-100 translate-y-0 scale-100'
+                  : 'opacity-0 translate-y-8 scale-95'
+              }`}
+            >
+              <TourCard tour={tour} onBookTour={onBookTour} />
+            </div>
           ))}
         </div>
 

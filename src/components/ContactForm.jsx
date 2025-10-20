@@ -2,10 +2,12 @@ import React, { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import emailjs from '@emailjs/browser';
 import { Phone, Mail, MapPin, MessageSquare, CheckCircle, AlertCircle, Loader } from 'lucide-react';
+import { useNotification } from '../hooks/useNotification';
 
 const ContactForm = () => {
   const [submitStatus, setSubmitStatus] = useState('idle'); // idle, loading, success, error
   const [errorMessage, setErrorMessage] = useState('');
+  const { success, error } = useNotification();
   
   const {
     register,
@@ -41,15 +43,28 @@ const ContactForm = () => {
       setSubmitStatus('success');
       reset(); // Clear the form
       
+      // Show success notification
+      success(
+        'Thank you for contacting us! We\'ll get back to you within 24 hours.',
+        'Message Sent Successfully'
+      );
+      
       // Reset success message after 5 seconds
       setTimeout(() => {
         setSubmitStatus('idle');
       }, 5000);
       
-    } catch (error) {
-      console.error('Error sending email:', error);
+    } catch (submitError) {
+      console.error('Error sending email:', submitError);
       setSubmitStatus('error');
-      setErrorMessage('Failed to send message. Please try calling us directly at +255716297736');
+      const errorMsg = 'Failed to send message. Please try calling us directly at +255716297736';
+      setErrorMessage(errorMsg);
+      
+      // Show error notification
+      error(
+        errorMsg,
+        'Message Failed to Send'
+      );
       
       // Reset error message after 5 seconds
       setTimeout(() => {
