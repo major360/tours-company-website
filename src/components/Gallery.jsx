@@ -41,8 +41,8 @@ const Gallery = () => {
     },
     {
       id: 6,
-      src: "https://images.unsplash.com/photo-1549366021-9f761d040a94?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-      alt: "Hot air balloon safari",
+      src: "https://images.unsplash.com/photo-1565214975484-3cfa9e56f914?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+      alt: "Tanzania Safari Adventure",
       category: "Adventures"
     }
   ], []);
@@ -121,6 +121,10 @@ const Gallery = () => {
                   src={image.src}
                   alt={image.alt}
                   className="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-500"
+                  onError={(e) => {
+                    // Fallback to a default safari image if the original fails to load
+                    e.target.src = "https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80";
+                  }}
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                   <div className="absolute bottom-4 left-4">
@@ -167,6 +171,10 @@ const Gallery = () => {
                 src={selectedImage.src}
                 alt={selectedImage.alt}
                 className="max-w-full max-h-full object-contain rounded-lg"
+                onError={(e) => {
+                  // Fallback to a default safari image if the original fails to load
+                  e.target.src = "https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80";
+                }}
               />
 
               {/* Image Info */}

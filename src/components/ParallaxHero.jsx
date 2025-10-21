@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { ChevronDown, Play, Sparkles } from 'lucide-react';
+import { ChevronDown, Sparkles } from 'lucide-react';
 
 const ParallaxHero = () => {
   const [mounted, setMounted] = useState(false);
@@ -7,13 +7,6 @@ const ParallaxHero = () => {
   useEffect(() => {
     setMounted(true);
   }, []);
-
-  const scrollToContent = () => {
-    window.scrollTo({
-      top: window.innerHeight,
-      behavior: 'smooth'
-    });
-  };
 
   return (
     <section 
@@ -112,25 +105,20 @@ const ParallaxHero = () => {
           and relax on pristine Zanzibar beaches with our expertly crafted adventures.
         </p>
 
-        {/* CTA Buttons */}
+        {/* CTA Button */}
         <div 
-          className={`flex flex-col sm:flex-row gap-6 justify-center items-center transform transition-all duration-1000 delay-1300 ${
+          className={`flex justify-center items-center transform transition-all duration-1000 delay-1300 ${
             mounted ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'
           }`}
         >
           <button 
-            onClick={() => document.getElementById('featured-tours')?.scrollIntoView({ behavior: 'smooth' })}
-            className="group px-8 py-4 bg-gradient-to-r from-gold to-yellow-400 text-navy font-bold text-lg rounded-full hover:scale-105 transform transition-all duration-300 shadow-xl hover:shadow-gold/25 flex items-center space-x-2"
+            onClick={() => document.getElementById('tours')?.scrollIntoView({ behavior: 'smooth' })}
+            className="group px-10 py-5 bg-gradient-to-r from-gold to-yellow-400 text-navy font-bold text-xl rounded-full hover:scale-105 transform transition-all duration-300 shadow-xl hover:shadow-gold/25 flex items-center space-x-3"
           >
             <span>Explore Our Tours</span>
-            <div className="w-6 h-6 bg-navy/20 rounded-full flex items-center justify-center group-hover:rotate-90 transition-transform duration-300">
-              <ChevronDown className="text-navy" size={16} />
+            <div className="w-7 h-7 bg-navy/20 rounded-full flex items-center justify-center group-hover:rotate-90 transition-transform duration-300">
+              <ChevronDown className="text-navy" size={18} />
             </div>
-          </button>
-
-          <button className="group px-8 py-4 border-2 border-white text-white font-semibold text-lg rounded-full hover:bg-white hover:text-navy transform transition-all duration-300 backdrop-blur-sm flex items-center space-x-2 shadow-lg">
-            <Play className="group-hover:scale-110 transition-transform duration-200" size={20} />
-            <span>Watch Our Story</span>
           </button>
         </div>
 
@@ -159,20 +147,6 @@ const ParallaxHero = () => {
               </div>
             </div>
           ))}
-        </div>
-      </div>
-
-      {/* Scroll Indicator */}
-      <div 
-        className={`absolute bottom-8 left-1/2 transform -translate-x-1/2 text-white/80 cursor-pointer hover:text-white transition-colors duration-300 z-50 ${
-          mounted ? 'animate-bounce' : 'opacity-0'
-        }`}
-        onClick={scrollToContent}
-        style={{ animationDelay: '2000ms' }}
-      >
-        <div className="flex flex-col items-center space-y-2 bg-black/30 px-4 py-3 rounded-lg backdrop-blur-sm">
-          <span className="text-sm font-medium">Scroll to explore</span>
-          <ChevronDown size={24} />
         </div>
       </div>
 
